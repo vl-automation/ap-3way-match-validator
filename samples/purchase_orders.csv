@@ -1,0 +1,7 @@
+supplier,po,sku,qty,price
+Atlas,PO-101,AX-40,100,12.50
+Atlas,PO-101,AX-42,50,8.20
+Lumen,PO-102,LM-12,30,24.00
+Lumen,PO-103,LM-15,40,16.00
+Cobalt,PO-104,CB-21,10,95.00
+Cobalt,PO-105,CB-30,60,5.50

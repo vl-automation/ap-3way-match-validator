@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>Three-way match | VL Automation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f42;background:#f4f6f8;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:0 24px 44px}nav,header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:1px solid #d4dee3}nav b{letter-spacing:-.5px;font-size:18px}b i{background:#08766a;color:white;border-radius:7px;padding:4px 7px;margin-right:6px;font-style:normal}
+header{padding:34px 0}h1,h2,p{margin:0}h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.05em;line-height:1.15;margin:8px 0 12px}p,small{color:#516577}small{font-size:13px;display:block}
+.tag{letter-spacing:.12em;color:#08766a;font-size:12px;font-weight:750}a{color:#145967}a.cta{display:inline-block;text-decoration:none;background:#08685e;color:white;font-weight:650;padding:12px 18px;border-radius:9px}
+#stats,.detail{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article,section{background:white;border-radius:14px;border:1px solid #dce3e8}article{padding:17px 20px;color:#486072;font-weight:550}strong{display:block;font-size:32px;line-height:1.3;color:#14344a}article:nth-child(2) strong{color:#06736a}article:nth-child(3) strong{color:#ad470c}
+section{margin:22px 0;overflow:hidden}.bar{padding:20px 22px 12px}h2{font-size:21px;letter-spacing:-.5px}
+#filters{display:flex;gap:7px;padding:4px 22px 20px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer;background:white}#filters button{border:1px solid #ccd7de;border-radius:20px;font-size:13px;padding:7px 12px;font-weight:550}
+#filters button[aria-pressed=true]{background:#16394d;color:white;border-color:#16394d}
+.row{display:grid;grid-template-columns:1.15fr 1fr 1.45fr 2fr 18px;align-items:center;text-align:left;gap:12px;border:0;border-top:1px solid #e1e8ec;padding:14px 22px;width:100%;font-size:14px}
+.head{font-weight:650;font-size:12px;color:#506678;background:#f5f8fa}.row:hover,.row[aria-expanded=true]{background:#edf8f6}
+em{display:table;font-size:12px;font-weight:700;font-style:normal;background:#ffedcf;color:#864005;padding:4px 9px;border-radius:6px;margin:2px 0}
+.OVER_BILLED,.DUPLICATE_INVOICE{color:#942e37;background:#ffe4e6}.MISSING_GRN,.UNKNOWN_PO,.UNKNOWN_SKU{color:#494987;background:#eeeaff}.ok{color:#056256;background:#daf4eb}
+.detail{padding:18px 22px;background:#17384b;color:white;grid-template-columns:repeat(3,1fr)}.detail small{color:#a9dcd6;margin-bottom:4px}footer{padding:10px 0}footer p{max-width:650px;margin-top:5px}button:focus-visible,a:focus-visible{outline:3px solid #2285cc;outline-offset:-3px}
+@media(max-width:740px){main{padding:0 14px 30px}#stats,.row{grid-template-columns:1fr 1fr;gap:8px}article{padding:12px;font-size:13px}.bar,.row,.detail{padding:14px}#filters{padding:0 14px 14px}.head{display:none}.row span:nth-child(4){grid-column:1/-1}.row span:nth-child(5){display:none}.detail{grid-template-columns:1fr}nav{font-size:13px}header{padding:24px 0}em{font-size:11px}}
+</style></head><body><main>
+<nav><b><i>VL</i> Automation</b><a href="https://github.com/vl-automation/ap-3way-match-validator">View code ↗</a></nav>
+<header><div><div class="tag">ACCOUNTS PAYABLE &nbsp; / &nbsp; SYNTHETIC DATA</div>
+<h1>Three-way invoice match</h1><p>Check supplier invoices against purchase orders and goods receipts before payment.</p></div>
+<a class="cta" download href="three_way_match.xlsx">↓ &nbsp; Download Excel</a></header>
+<div id="stats"></div>
+<section><div class="bar"><h2>Invoice review</h2><small id="count" aria-live="polite"></small></div>
+<div id="filters"></div>
+<div class="row head"><span>Invoice / line</span><span>PO / SKU</span><span>Result</span><span>Finding · select for evidence</span></div>
+<div id="list"></div></section>
+<footer><div><h2>Check a sample batch</h2><p>One supplier format, three read-only CSV exports and an Excel exception report. Start with anonymized rows. No ERP access required.</p></div><a class="cta" href="mailto:fishvl858@gmail.com?subject=AP%20pilot">Request a sample check</a></footer>
+</main>
+<script type="application/json" id="data">[{"supplier": "Atlas", "invoice": "INV-401", "line": "1", "po": "PO-101", "sku": "AX-40", "qty": 100, "price": "12.50", "record": 2, "po_row": 2, "ordered": 100, "unit": "12.50", "grns": "GR-01, GR-02", "received": 100, "prior": 0, "issues": {}}, {"supplier": "Atlas", "invoice": "INV-401", "line": "2", "po": "PO-101", "sku": "AX-42", "qty": 50, "price": "9.10", "record": 3, "po_row": 3, "ordered": 50, "unit": "8.20", "grns": "GR-03", "received": 50, "prior": 0, "issues": {"PRICE_VARIANCE": "Unit price exceeds PO by USD 0.90."}}, {"supplier": "Lumen", "invoice": "INV-402", "line": "1", "po": "PO-102", "sku": "LM-12", "qty": 12, "price": "24.00", "record": 4, "po_row": 4, "ordered": 30, "unit": "24.00", "grns": "GR-04", "received": 20, "prior": 0, "issues": {}}, {"supplier": "Lumen", "invoice": "INV-403", "line": "1", "po": "PO-102", "sku": "LM-12", "qty": 10, "price": "24.00", "record": 5, "po_row": 4, "ordered": 30, "unit": "24.00", "grns": "GR-04", "received": 20, "prior": 12, "issues": {"OVER_BILLED": "12 prior + 10 current exceeds the approved limit of 20."}}, {"supplier": "Lumen", "invoice": "INV-404", "line": "1", "po": "PO-103", "sku": "LM-15", "qty": 40, "price": "16.00", "record": 6, "po_row": 5, "ordered": 40, "unit": "16.00", "grns": "", "received": 0, "prior": 0, "issues": {"MISSING_GRN": "No receipt for this order line."}}, {"supplier": "Cobalt", "invoice": "INV-405", "line": "1", "po": "PO-104", "sku": "CB-21", "qty": 10, "price": "95.00", "record": 7, "po_row": 6, "ordered": 10, "unit": "95.00", "grns": "GR-05", "received": 10, "prior": 0, "issues": {}}, {"supplier": "Cobalt", "invoice": "INV-405", "line": "1", "po": "PO-104", "sku": "CB-21", "qty": 10, "price": "95.00", "record": 8, "po_row": 6, "ordered": 10, "unit": "95.00", "grns": "GR-05", "received": 10, "prior": 10, "issues": {"DUPLICATE_INVOICE": "Same supplier, invoice and line as record 7. Excluded from totals."}}, {"supplier": "Atlas", "invoice": "INV-406", "line": "1", "po": "PO-999", "sku": "AX-40", "qty": 5, "price": "12.50", "record": 9, "po_row": null, "ordered": null, "unit": null, "grns": "", "received": null, "prior": 0, "issues": {"UNKNOWN_PO": "No order for this supplier and PO."}}, {"supplier": "Atlas", "invoice": "INV-407", "line": "1", "po": "PO-101", "sku": "AX-99", "qty": 8, "price": "8.20", "record": 10, "po_row": null, "ordered": null, "unit": null, "grns": "", "received": null, "prior": 0, "issues": {"UNKNOWN_SKU": "Item absent from this purchase order."}}, {"supplier": "Cobalt", "invoice": "INV-408", "line": "1", "po": "PO-105", "sku": "CB-30", "qty": 50, "price": "6.00", "record": 11, "po_row": 7, "ordered": 60, "unit": "5.50", "grns": "GR-06", "received": 45, "prior": 0, "issues": {"PRICE_VARIANCE": "Unit price exceeds PO by USD 0.50.", "OVER_BILLED": "0 prior + 50 current exceeds the approved limit of 45."}}]</script>
+<script>
+const el=id=>document.getElementById(id),rows=JSON.parse(el('data').textContent);
+const labels={review:'Review',all:'All lines',ok:'Matched',PRICE_VARIANCE:'Price variance',OVER_BILLED:'Quantity over-billed',MISSING_GRN:'Missing GRN',DUPLICATE_INVOICE:'Duplicate invoice',UNKNOWN_PO:'Unknown PO',UNKNOWN_SKU:'Unknown SKU'};
+const keys=r=>Object.keys(r.issues),review=rows.filter(r=>keys(r).length);
+el('stats').innerHTML=Object.entries({'Invoice lines':rows.length,Matched:rows.length-review.length,'Lines to review':review.length,Exceptions:review.reduce((n,r)=>n+keys(r).length,0)}).map(([k,v])=>'<article>'+k+'<strong>'+v+'</strong></article>').join('');
+function render(filter){
+ for(const b of el('filters').children)b.setAttribute('aria-pressed',b.value===filter);
+ const shown=rows.filter(r=>filter==='all'||(filter==='review'?keys(r).length:filter==='ok'?!keys(r).length:filter in r.issues));
+ el('count').textContent=shown.length+' of '+rows.length+' lines · USD';
+ el('list').replaceChildren();
+ for(const r of shown){
+ const b=document.createElement('button'),d=document.createElement('div');
+ b.className='row';b.setAttribute('aria-expanded','false');
+ b.innerHTML='<span><b>'+r.invoice+' / '+r.line+'</b><small>'+r.supplier+' · row '+r.record+'</small></span><span>'+r.po+'<small>'+r.sku+'</small></span><span>'+(keys(r).map(k=>'<em class="'+k+'">'+labels[k]+'</em>').join('')||'<em class="ok">Matched</em>')+'</span><span>'+(Object.values(r.issues).join(' ')||'Within PO and receipt limits.')+'</span><span>+</span>';
+ d.className='detail';d.hidden=true;d.style.display='none';
+ d.innerHTML='<div><small>Purchase order '+(r.po_row?'· row '+r.po_row:'')+'</small>'+(r.unit?r.ordered+' units at $'+r.unit:'No matching line')+'</div><div><small>Goods receipts</small>'+(r.grns?r.grns+' · '+r.received+' received':r.po_row?'No receipt':'No linked order')+'</div><div><small>Invoice · row '+r.record+'</small>'+r.qty+' units at $'+r.price+' · '+r.prior+' previously billed</div>';
+ b.onclick=()=>{d.hidden=!d.hidden;d.style.display=d.hidden?'none':'grid';b.setAttribute('aria-expanded',!d.hidden);b.lastChild.textContent=d.hidden?'+':'−'};
+ el('list').append(b,d);
+ }}
+for(const [k,v] of Object.entries(labels)){let b=document.createElement('button');b.value=k;b.textContent=v;b.onclick=()=>render(k);el('filters').append(b)}
+render('review');
+</script></body></html>

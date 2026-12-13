@@ -1,0 +1,7 @@
+supplier,po,sku,grn,qty
+Atlas,PO-101,AX-40,GR-01,60
+Atlas,PO-101,AX-40,GR-02,40
+Atlas,PO-101,AX-42,GR-03,50
+Lumen,PO-102,LM-12,GR-04,20
+Cobalt,PO-104,CB-21,GR-05,10
+Cobalt,PO-105,CB-30,GR-06,45
