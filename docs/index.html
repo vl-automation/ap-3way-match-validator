@@ -1,63 +1,113 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:,"><title>Three-way match | VL Automation</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>AP 3-Way Match Validator · VL Automation</title>
+<meta name="description" content="Local browser 3-way invoice matching for Odoo, NetSuite, Xero, and Business Central CSV exports. Auto column mapping, price tolerance, and zero uploads.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AP 3-Way Match Validator · VL Automation">
+<meta property="og:description" content="Local browser 3-way invoice matching for Odoo, NetSuite, Xero, and Business Central CSV exports. Auto column mapping, price tolerance, and zero uploads.">
+<meta property="og:image" content="https://vl-automation.github.io/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vl-automation.github.io/og-preview.png">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#142f42;background:#f4f6f8;font:15px/1.5 system-ui,sans-serif}
-main{max-width:1150px;margin:auto;padding:0 24px 44px}nav,header,footer,.bar,.panel-head,.panel-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-nav{padding:20px 0;border-bottom:1px solid #d4dee3}nav b{letter-spacing:-.5px;font-size:18px}b i{background:#08766a;color:white;border-radius:7px;padding:4px 7px;margin-right:6px;font-style:normal}
-header{padding:32px 0 26px}h1,h2,p{margin:0}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.05em;line-height:1.15;margin:8px 0 12px}p,small{color:#516577}small{font-size:13px;display:block}
-.tag{letter-spacing:.12em;color:#08766a;font-size:12px;font-weight:750}a{color:#145967}a.cta,.btn-primary{display:inline-block;text-decoration:none;background:#08685e;color:white;font-weight:650;padding:11px 17px;border-radius:9px;border:1px solid #08685e}
+.topbar{background:white;border-bottom:1px solid #d4dee3}
+nav,main{width:min(1160px,93%);margin:auto}
+nav,header,footer,.bar,.panel-head,.panel-actions,.nav-links,.tol-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{min-height:62px;padding:8px 0;font-size:13px}
+.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;letter-spacing:-.4px;text-decoration:none;color:#142f42}
+.logo{width:30px;height:30px;flex-shrink:0}
+.nav-links{justify-content:flex-start;gap:4px}
+.nav-links a{text-decoration:none;font-weight:600;padding:5px 9px;border-radius:7px;color:#516577}
+.nav-links a:hover{background:#eef4f7;color:#142f42}
+.nav-links a[aria-current=page]{background:#e1f6f1;color:#08766a}
+main{padding-bottom:44px}
+header{padding:28px 0 24px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.05em;line-height:1.15;margin:8px 0 10px}p,small{color:#516577}small{font-size:13px;display:block}
+.tag{letter-spacing:.12em;color:#08766a;font-size:12px;font-weight:750}a{color:#145967}a.cta,.btn-primary{display:inline-block;text-decoration:none;background:#08685e;color:white;font-weight:650;padding:11px 16px;border-radius:9px;border:1px solid #08685e;font-size:14px}
 a.cta:hover,.btn-primary:hover{background:#0a7e72}
-.btn-secondary{background:white;color:#142f42;border:1px solid #bfd0d9;border-radius:9px;padding:10px 15px;font-weight:600}
+.btn-secondary{background:white;color:#142f42;border:1px solid #bfd0d9;border-radius:9px;padding:10px 14px;font-weight:600;font-size:14px}
 .btn-secondary:hover{border-color:#08766a;background:#f2faf8}
 .btn-secondary:disabled,.btn-primary:disabled{opacity:.45;cursor:not-allowed}
-#stats,.detail{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article,section{background:white;border-radius:14px;border:1px solid #dce3e8}article{padding:17px 20px;color:#486072;font-weight:550}strong{display:block;font-size:32px;line-height:1.3;color:#14344a}article:nth-child(2) strong{color:#06736a}article:nth-child(3) strong{color:#ad470c}
-section{margin:20px 0;overflow:hidden}.bar{padding:20px 22px 12px}h2{font-size:20px;letter-spacing:-.4px}
+#stats,.detail{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article,section{background:white;border-radius:14px;border:1px solid #dce3e8}article{padding:16px 19px;color:#486072;font-weight:550}strong{display:block;font-size:30px;line-height:1.3;color:#14344a}article:nth-child(2) strong{color:#06736a}article:nth-child(3) strong{color:#ad470c}
+section{margin:18px 0;overflow:hidden}.bar{padding:18px 22px 10px}h2{font-size:20px;letter-spacing:-.4px}
 .checker{padding:18px 22px 20px}.checker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
 .file-box{border:1px dashed #b9cbd5;border-radius:10px;padding:11px 12px;background:#f8fbfc;min-width:0}
-.file-box label{display:block;font-weight:650;font-size:13px;color:#142f42;margin-bottom:4px}
+.file-box>label{display:block;font-weight:700;font-size:13px;color:#142f42;margin-bottom:3px}
 .file-box code{display:block;font-size:11px;color:#516577;margin-bottom:8px;overflow-wrap:anywhere}
 .file-box input[type=file]{width:100%;max-width:100%;font-size:12px;color:#142f42}
-.panel-actions{justify-content:flex-start;gap:10px}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px;padding-top:9px;border-top:1px solid #e1eaef}
+.map-grid.hidden{display:none}
+.map-field{min-width:0}
+.map-field label{display:block;font-size:11px;font-weight:600;color:#516577;margin-bottom:2px}
+.map-field select{width:100%;font-size:12px;padding:4px 5px;border-radius:6px;border:1px solid #b9cbd5;background:white;color:#142f42}
+.tol-bar{justify-content:flex-start;gap:8px;margin-bottom:12px;padding:10px 12px;background:#f4f8fa;border:1px solid #dce6ec;border-radius:10px;font-size:13px}
+.tol-bar span{font-weight:650;color:#142f42}
+.tol-group{display:flex;gap:6px;flex-wrap:wrap}
+.tol-btn{border:1px solid #bfd0d9;border-radius:7px;padding:5px 11px;font-size:12px;font-weight:650;background:white;color:#142f42}
+.tol-btn[aria-pressed=true]{background:#16394d;color:white;border-color:#16394d}
+.panel-actions{justify-content:flex-start;gap:9px}
 .mode-pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:#e1f6f1;color:#056256}
 .mode-pill.custom{background:#e4edff;color:#1b4f9c}
 .msg{margin-top:12px;font-size:13px;padding:10px 12px;border-radius:8px;display:none}
 .msg.show{display:block}.msg.err{background:#ffe8ea;color:#8c222b;border:1px solid #f4c2c7}.msg.ok{background:#e3f7f0;color:#05594e;border:1px solid #b8e8d7}
-#filters{display:flex;gap:7px;padding:4px 22px 20px;flex-wrap:wrap}
-button{font:inherit;color:inherit;cursor:pointer;background:white}#filters button{border:1px solid #ccd7de;border-radius:20px;font-size:13px;padding:7px 12px;font-weight:550}
+#filters{display:flex;gap:7px;padding:4px 22px 18px;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white}#filters button{border:1px solid #ccd7de;border-radius:20px;font-size:13px;padding:7px 12px;font-weight:550}
 #filters button[aria-pressed=true]{background:#16394d;color:white;border-color:#16394d}
-.row{display:grid;grid-template-columns:1.15fr 1fr 1.45fr 2fr 18px;align-items:center;text-align:left;gap:12px;border:0;border-top:1px solid #e1e8ec;padding:14px 22px;width:100%;font-size:14px}
+.row{display:grid;grid-template-columns:1.15fr 1fr 1.45fr 2fr 18px;align-items:center;text-align:left;gap:12px;border:0;border-top:1px solid #e1e8ec;padding:13px 22px;width:100%;font-size:14px}
 .row span{min-width:0;overflow-wrap:anywhere}
 .head{font-weight:650;font-size:12px;color:#506678;background:#f5f8fa}.row:hover,.row[aria-expanded=true]{background:#edf8f6}
 em{display:table;font-size:12px;font-weight:700;font-style:normal;background:#ffedcf;color:#864005;padding:4px 9px;border-radius:6px;margin:2px 0}
 .OVER_BILLED,.DUPLICATE_INVOICE{color:#942e37;background:#ffe4e6}.MISSING_GRN,.UNKNOWN_PO,.UNKNOWN_SKU{color:#494987;background:#eeeaff}.ok{color:#056256;background:#daf4eb}
-.detail{padding:18px 22px;background:#17384b;color:white;grid-template-columns:repeat(3,1fr)}.detail small{color:#a9dcd6;margin-bottom:4px}.detail div{min-width:0;overflow-wrap:anywhere}
-footer{padding:10px 0}footer p{max-width:650px;margin-top:5px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2285cc;outline-offset:2px}
+.detail{padding:16px 22px;background:#17384b;color:white;grid-template-columns:repeat(3,1fr)}.detail small{color:#a9dcd6;margin-bottom:4px}.detail div{min-width:0;overflow-wrap:anywhere}
+footer{padding:10px 0}footer p{max-width:650px;margin-top:5px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2285cc;outline-offset:2px}
+@media(max-width:960px){.checker-grid{grid-template-columns:1fr}}
 @media(max-width:740px){
-main{padding:0 14px 30px}#stats,.row{grid-template-columns:1fr 1fr;gap:8px}
-.checker{padding:14px}.checker-grid{grid-template-columns:1fr;gap:10px}
-.panel-actions button{width:100%}
+nav,main{width:92%}
+.nav-links{width:100%}.nav-links a{padding:4px 7px;font-size:12px}
+#stats,.row{grid-template-columns:1fr 1fr;gap:8px}
+.checker{padding:14px}.panel-actions button{width:100%}
 article{padding:12px;font-size:13px}.bar,.row,.detail{padding:14px}#filters{padding:0 14px 14px}.head{display:none}
 .row span:nth-child(4){grid-column:1/-1}.row span:nth-child(5){display:none}.detail{grid-template-columns:1fr}
-nav{font-size:13px}header{padding:22px 0}em{font-size:11px}a.cta{width:100%;text-align:center}
+header{padding:20px 0}em{font-size:11px}a.cta{width:100%;text-align:center}
 }
-</style></head><body><main>
-<nav><b><i>VL</i> Automation</b><a href="https://github.com/vl-automation/ap-3way-match-validator">View code ↗</a></nav>
-<header><div><div class="tag">ACCOUNTS PAYABLE &nbsp; / &nbsp; LOCAL BROWSER VALIDATOR</div>
-<h1>Three-way invoice match</h1><p>Check supplier invoices against purchase orders and goods receipts before payment. Runs 100% locally in your browser.</p></div>
+</style></head><body>
+<div class="topbar"><nav aria-label="Primary">
+<a class="brand" href="https://vl-automation.github.io/"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#12364b"/><path d="M7 11l8 15 14-17M19 27l9-11" stroke="#80efd2" stroke-width="3.5" fill="none"/></svg>VL Automation</a>
+<div class="nav-links">
+<a href="https://vl-automation.github.io/">Hub</a>
+<a href="https://vl-automation.github.io/ap-3way-match-validator/" aria-current="page">3-Way Match</a>
+<a href="https://vl-automation.github.io/pdf-catalog-validator/">PDF Catalog</a>
+<a href="https://vl-automation.github.io/crypto-payout-reconciler/">Crypto Payouts</a>
+<a href="https://vl-automation.github.io/csv-import-check/">CSV Check</a>
+<a href="https://github.com/vl-automation/ap-3way-match-validator" rel="noreferrer">GitHub ↗</a>
+</div>
+</nav></div>
+<main>
+<header><div><div class="tag">ACCOUNTS PAYABLE &nbsp; / &nbsp; ODOO · NETSUITE · XERO · BUSINESS CENTRAL</div>
+<h1>Three-way invoice match</h1><p>Check supplier invoices against purchase orders and goods receipts before payment. Runs 100% locally in your browser with smart ERP column mapping.</p></div>
 <a class="cta" download href="three_way_match.xlsx">↓ &nbsp; Download Sample Excel</a></header>
 <div id="stats"></div>
 <section class="checker" aria-label="Local CSV validator">
-<div class="panel-head"><div><h2>Test Your Own 3 CSVs Locally (0 bytes uploaded)</h2><small>UTF-8 comma-separated files up to 2 MB each. Your data never leaves this browser tab.</small></div><span id="mode" class="mode-pill">Sample data (10 lines)</span></div>
+<div class="panel-head"><div><h2>Test Your Own 3 CSVs Locally (0 bytes uploaded)</h2><small>Auto-detects comma, semicolon, or tab delimiters · UTF-8 up to 2 MB and 10,000 rows each.</small></div><span id="mode" class="mode-pill">Sample data (10 lines)</span></div>
 <div class="checker-grid">
-<div class="file-box"><label for="poFile">1. PO CSV</label><code>supplier, po, sku, qty, price</code><input id="poFile" type="file" accept=".csv,text/csv"></div>
-<div class="file-box"><label for="grnFile">2. GRN CSV</label><code>supplier, po, sku, grn, qty</code><input id="grnFile" type="file" accept=".csv,text/csv"></div>
-<div class="file-box"><label for="invFile">3. Invoice CSV</label><code>supplier, invoice, line, po, sku, qty, price</code><input id="invFile" type="file" accept=".csv,text/csv"></div>
+<div class="file-box"><label for="poFile">1. PO CSV</label><code>vendor/supplier, po_number, item/sku, qty_ordered, unit_price</code><input id="poFile" type="file" accept=".csv,.tsv,.txt,text/csv"><div id="poMap" class="map-grid hidden"></div></div>
+<div class="file-box"><label for="grnFile">2. GRN CSV</label><code>vendor/supplier, po_number, item/sku, grn_no/receipt_no, qty_received</code><input id="grnFile" type="file" accept=".csv,.tsv,.txt,text/csv"><div id="grnMap" class="map-grid hidden"></div></div>
+<div class="file-box"><label for="invFile">3. Invoice CSV</label><code>vendor/supplier, invoice_number, line, po_number, item/sku, qty_billed, unit_price</code><input id="invFile" type="file" accept=".csv,.tsv,.txt,text/csv"><div id="invMap" class="map-grid hidden"></div></div>
+</div>
+<div class="tol-bar" role="group" aria-label="Price tolerance">
+<span>Price tolerance:</span>
+<div class="tol-group">
+<button type="button" class="tol-btn" data-tol="exact" aria-pressed="true">Exact 0.00</button>
+<button type="button" class="tol-btn" data-tol="cent" aria-pressed="false">±0.01</button>
+<button type="button" class="tol-btn" data-tol="pct05" aria-pressed="false">±0.5%</button>
+</div>
 </div>
 <div class="panel-actions">
 <button type="button" id="runBtn" class="btn-primary">Run Local Check</button>
+<button type="button" id="dlSamplesBtn" class="btn-secondary">Download 3 Sample CSVs</button>
 <button type="button" id="resetBtn" class="btn-secondary">Reset to Sample Data</button>
 <button type="button" id="exportBtn" class="btn-secondary">Export Exceptions CSV</button>
 </div>
@@ -80,16 +130,51 @@ const labels = {
   MISSING_GRN: 'Missing GRN', DUPLICATE_INVOICE: 'Duplicate invoice',
   UNKNOWN_PO: 'Unknown PO', UNKNOWN_SKU: 'Unknown SKU'
 };
-const schemas = {
-  po: { label: 'PO CSV', cols: ['supplier', 'po', 'sku', 'qty', 'price'] },
-  grn: { label: 'GRN CSV', cols: ['supplier', 'po', 'sku', 'grn', 'qty'] },
-  inv: { label: 'Invoice CSV', cols: ['supplier', 'invoice', 'line', 'po', 'sku', 'qty', 'price'] }
+const ALIASES = {
+  supplier: ['supplier', 'vendor', 'partner', 'vendor_name', 'supplier_name', 'partner_id', 'vendor_id'],
+  po: ['po', 'po_number', 'po#', 'po_no', 'order_id', 'purchase_order', 'order_ref', 'po_ref'],
+  sku: ['sku', 'item', 'item_code', 'product_code', 'part_no', 'item_no', 'product_id', 'part_number'],
+  qty_po: ['qty', 'qty_ordered', 'quantity', 'ordered_qty', 'order_qty'],
+  qty_grn: ['qty', 'qty_received', 'quantity', 'received_qty', 'qty_done'],
+  qty_inv: ['qty', 'qty_billed', 'quantity', 'invoiced_qty', 'billed_qty'],
+  price: ['price', 'unit_price', 'unit_cost', 'rate', 'price_unit', 'cost'],
+  invoice: ['invoice', 'invoice_number', 'bill_number', 'bill_no', 'inv_no', 'invoice_no', 'bill_id'],
+  line: ['line', 'line_no', 'line_number', 'line_id', 'item_line'],
+  grn: ['grn', 'grn_no', 'receipt_no', 'picking_ref', 'receipt_id', 'grn_number']
 };
+const PO_FIELDS = [
+  { key: 'supplier', alias: 'supplier', label: 'Vendor *', req: true },
+  { key: 'po', alias: 'po', label: 'PO # *', req: true },
+  { key: 'sku', alias: 'sku', label: 'Item / SKU *', req: true },
+  { key: 'qty', alias: 'qty_po', label: 'Qty ordered *', req: true },
+  { key: 'price', alias: 'price', label: 'Unit price *', req: true }
+];
+const GRN_FIELDS = [
+  { key: 'supplier', alias: 'supplier', label: 'Vendor *', req: true },
+  { key: 'po', alias: 'po', label: 'PO # *', req: true },
+  { key: 'sku', alias: 'sku', label: 'Item / SKU *', req: true },
+  { key: 'grn', alias: 'grn', label: 'GRN / Receipt *', req: true },
+  { key: 'qty', alias: 'qty_grn', label: 'Qty received *', req: true }
+];
+const INV_FIELDS = [
+  { key: 'supplier', alias: 'supplier', label: 'Vendor *', req: true },
+  { key: 'invoice', alias: 'invoice', label: 'Invoice # *', req: true },
+  { key: 'line', alias: 'line', label: 'Line (opt.)', req: false },
+  { key: 'po', alias: 'po', label: 'PO # *', req: true },
+  { key: 'sku', alias: 'sku', label: 'Item / SKU *', req: true },
+  { key: 'qty', alias: 'qty_inv', label: 'Qty billed *', req: true },
+  { key: 'price', alias: 'price', label: 'Unit price *', req: true }
+];
+
 const keys = r => Object.keys(r.issues);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+let baseRows = sampleRows;
 let currentRows = sampleRows;
 let activeFilter = 'review';
+let toleranceMode = 'exact';
+let parsedPO = null, parsedGRN = null, parsedInv = null;
+let customSource = null;
 
 function setMsg(kind, text) {
   const box = el('msg');
@@ -97,8 +182,30 @@ function setMsg(kind, text) {
   box.textContent = text || '';
 }
 
+function detectDelimiter(text) {
+  let first = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') inQ = !inQ;
+    if (!inQ && (c === '\n' || c === '\r')) break;
+    first += c;
+  }
+  const counts = { ',': 0, ';': 0, '\t': 0 };
+  inQ = false;
+  for (let i = 0; i < first.length; i++) {
+    const c = first[i];
+    if (c === '"') inQ = !inQ;
+    else if (!inQ && c in counts) counts[c]++;
+  }
+  let best = ',', max = counts[','];
+  for (const d of [';', '\t']) if (counts[d] > max) { max = counts[d]; best = d; }
+  return best;
+}
+
 function parseCSV(text, fileLabel) {
   text = text.replace(/^\uFEFF/, '');
+  if (!text.trim()) throw new Error(fileLabel + ': file is empty.');
+  const delim = detectDelimiter(text);
   const out = [];
   let row = [], val = '', inQ = false, endedQ = false;
   for (let i = 0; i <= text.length; i++) {
@@ -107,13 +214,13 @@ function parseCSV(text, fileLabel) {
       if (c === '"') {
         if (text[i + 1] === '"') { val += '"'; i++; }
         else { inQ = false; endedQ = true; }
-      } else { val += c; }
+      } else val += c;
       continue;
     }
-    if (c === ',' || c === '\n' || c === '\r') {
+    if (c === delim || c === '\n' || c === '\r') {
       row.push(val); val = ''; endedQ = false;
       if (row.length > 100) throw new Error(fileLabel + ': too many columns (limit 100).');
-      if (c !== ',') {
+      if (c !== delim) {
         if (c === '\r' && text[i + 1] === '\n') i++;
         if (row.length > 1 || row[0] !== '') out.push(row);
         row = [];
@@ -126,19 +233,85 @@ function parseCSV(text, fileLabel) {
     else val += c;
   }
   if (inQ) throw new Error(fileLabel + ': unclosed quote on record ' + (out.length + 1) + '.');
-  return out;
+  if (out.length < 2) throw new Error(fileLabel + ': header found, but no data rows.');
+  const headers = out[0].map(h => h.trim());
+  if (headers.some(h => !h)) throw new Error(fileLabel + ': empty column header detected.');
+  const rows = [];
+  for (let i = 1; i < out.length; i++) {
+    if (out[i].length !== headers.length) {
+      throw new Error(fileLabel + ' record ' + (i + 1) + ': expected ' + headers.length + ' columns, found ' + out[i].length + '.');
+    }
+    rows.push({ record: i + 1, cells: out[i].map(v => v.trim()) });
+  }
+  return { headers, rows, delim };
+}
+
+function normHeader(h) {
+  return h.toLowerCase().trim().replace(/[\s-]+/g, '_').replace(/[^a-z0-9_#]/g, '');
+}
+
+function autoMap(headers, fields) {
+  const norm = headers.map(normHeader);
+  const used = new Set();
+  const map = {};
+  for (const f of fields) {
+    const cands = ALIASES[f.alias] || [f.key];
+    let idx = -1;
+    for (const c of cands) {
+      const i = norm.indexOf(c);
+      if (i !== -1 && !used.has(i)) { idx = i; break; }
+    }
+    map[f.key] = idx;
+    if (idx !== -1) used.add(idx);
+  }
+  return map;
+}
+
+function renderMapper(containerId, headers, fields, mapping) {
+  const box = el(containerId);
+  box.replaceChildren();
+  box.classList.remove('hidden');
+  for (const f of fields) {
+    const wrap = document.createElement('div');
+    wrap.className = 'map-field';
+    const lbl = document.createElement('label');
+    const selId = containerId + '_' + f.key;
+    lbl.htmlFor = selId;
+    lbl.textContent = f.label;
+    const sel = document.createElement('select');
+    sel.id = selId;
+    sel.add(new Option(f.req ? '— select —' : '— auto —', '-1'));
+    headers.forEach((h, i) => sel.add(new Option(h, String(i))));
+    sel.value = String(mapping[f.key] ?? -1);
+    wrap.append(lbl, sel);
+    box.append(wrap);
+  }
+}
+
+function readMapping(containerId, fields) {
+  const map = {};
+  for (const f of fields) {
+    const sel = el(containerId + '_' + f.key);
+    map[f.key] = sel ? Number(sel.value) : -1;
+  }
+  return map;
 }
 
 function toCents(raw, fileLabel, recNum, field) {
-  if (!/^(0|[1-9][0-9]{0,8})(\.[0-9]{1,2})?$/.test(raw)) {
-    throw new Error(fileLabel + ' record ' + recNum + ': invalid ' + field + ' "' + raw + '" (expected non-negative number with up to 2 decimals).');
+  const s = String(raw).trim();
+  if (!/^(0|[1-9][0-9]{0,8})(\.[0-9]{1,2})?$/.test(s)) {
+    throw new Error(fileLabel + ' record ' + recNum + ': invalid ' + field + ' "' + s + '" (expected non-negative number with up to 2 decimals).');
   }
-  const [whole, frac = ''] = raw.split('.');
-  return Number(whole) * 100 + Number(frac.padEnd(2, '0'));
+  const [whole, frac = ''] = s.split('.');
+  return BigInt(whole) * 100n + BigInt(frac.padEnd(2, '0'));
 }
 
 function formatCents(c) {
-  return (c / 100).toFixed(2);
+  const neg = c < 0n;
+  const abs = neg ? -c : c;
+  const w = abs / 100n;
+  const f = (abs % 100n).toString().padStart(2, '0');
+  return (neg ? '-' : '') + w.toString() + '.' + f;
 }
 
 function toQty(raw, fileLabel, recNum) {
@@ -148,46 +321,52 @@ function toQty(raw, fileLabel, recNum) {
   return Number(raw);
 }
 
-function loadTable(text, schema) {
-  const raw = parseCSV(text, schema.label);
-  if (!raw.length) throw new Error(schema.label + ': file is empty.');
-  const rawHeaders = raw[0].map(h => h.trim().toLowerCase());
-  if (new Set(rawHeaders).size !== rawHeaders.length) {
-    throw new Error(schema.label + ': duplicate column headers found.');
-  }
-  const missing = schema.cols.filter(c => !rawHeaders.includes(c));
-  if (missing.length) {
-    throw new Error(
-      schema.label + ': missing required column(s): ' + missing.join(', ') +
-      '. Expected headers: ' + schema.cols.join(', ') +
-      '. Rename your columns to match or use the contact link below for a custom ERP mapping.'
-    );
-  }
-  const idx = Object.fromEntries(schema.cols.map(c => [c, rawHeaders.indexOf(c)]));
+function extractMapped(parsed, map, fields, label) {
+  const missing = fields.filter(f => f.req && map[f.key] < 0).map(f => f.label.replace(' *', ''));
+  if (missing.length) throw new Error(label + ': please map required column(s): ' + missing.join(', ') + '.');
   const items = [];
-  for (let i = 1; i < raw.length; i++) {
-    const r = raw[i], recNum = i + 1;
-    if (r.length !== rawHeaders.length) {
-      throw new Error(schema.label + ' record ' + recNum + ': expected ' + rawHeaders.length + ' columns, found ' + r.length + '.');
+  for (const r of parsed.rows) {
+    const obj = { _record: r.record };
+    for (const f of fields) {
+      if (map[f.key] < 0) {
+        obj[f.key] = '';
+        continue;
+      }
+      const v = r.cells[map[f.key]];
+      if (f.req && !v) throw new Error(label + ' record ' + r.record + ': empty ' + f.key + '.');
+      obj[f.key] = v;
     }
-    const obj = { _record: recNum };
-    for (const col of schema.cols) {
-      const v = r[idx[col]].trim();
-      if (!v) throw new Error(schema.label + ' record ' + recNum + ': empty ' + col + '.');
-      obj[col] = v;
-    }
-    obj.qty = toQty(obj.qty, schema.label, recNum);
-    if ('price' in obj) {
-      obj._cents = toCents(obj.price, schema.label, recNum, 'price');
+    obj.qty = toQty(obj.qty, label, r.record);
+    if ('price' in obj && map.price >= 0) {
+      obj._cents = toCents(obj.price, label, r.record, 'price');
       obj.price = formatCents(obj._cents);
     }
     items.push(obj);
   }
-  if (!items.length) throw new Error(schema.label + ': header found, but no data rows.');
   return items;
 }
 
-function runThreeWayMatch(poRows, grnRows, invRows) {
+function priceIssue(invCents, poCents, mode) {
+  const diff = invCents - poCents;
+  if (mode === 'exact') {
+    if (diff > 0n) return 'Unit price exceeds PO by USD ' + formatCents(diff) + '.';
+    return null;
+  }
+  const absDiff = diff < 0n ? -diff : diff;
+  if (mode === 'cent') {
+    if (absDiff <= 1n) return null;
+    return diff > 0n
+      ? 'Unit price exceeds PO by USD ' + formatCents(diff) + ' (tolerance ±0.01).'
+      : 'Unit price is below PO by USD ' + formatCents(absDiff) + ' (tolerance ±0.01).';
+  }
+  // ±0.5% exact BigInt check: absDiff / poCents > 5 / 1000 <=> absDiff * 1000n > poCents * 5n
+  if (absDiff * 1000n <= poCents * 5n) return null;
+  return diff > 0n
+    ? 'Unit price exceeds PO by USD ' + formatCents(diff) + ' (>0.5% tolerance).'
+    : 'Unit price is below PO by USD ' + formatCents(absDiff) + ' (>0.5% tolerance).';
+}
+
+function runThreeWayMatch(poRows, grnRows, invRows, tolMode) {
   const key = r => r.supplier + '\u0000' + r.po + '\u0000' + r.sku;
   const poKey = r => r.supplier + '\u0000' + r.po;
   const orders = new Map();
@@ -213,7 +392,8 @@ function runThreeWayMatch(poRows, grnRows, invRows) {
   const results = [];
   for (const r of invRows) {
     const k = key(r);
-    const ref = r.supplier + '\u0000' + r.invoice + '\u0000' + r.line;
+    const lineId = r.line || r.sku;
+    const ref = r.supplier + '\u0000' + r.invoice + '\u0000' + lineId;
     const issues = {};
     const po = orders.get(k) || null;
     const before = billed.get(k) || 0;
@@ -228,9 +408,8 @@ function runThreeWayMatch(poRows, grnRows, invRows) {
       } else {
         const after = before + r.qty;
         billed.set(k, after);
-        if (r._cents > po._cents) {
-          issues.PRICE_VARIANCE = 'Unit price exceeds PO by USD ' + formatCents(r._cents - po._cents) + '.';
-        }
+        const pMsg = priceIssue(r._cents, po._cents, tolMode);
+        if (pMsg) issues.PRICE_VARIANCE = pMsg;
         if (!recQty) {
           issues.MISSING_GRN = 'No receipt for this order line.';
         } else if (after > Math.min(recQty, po.qty)) {
@@ -239,7 +418,7 @@ function runThreeWayMatch(poRows, grnRows, invRows) {
       }
     }
     results.push({
-      supplier: r.supplier, invoice: r.invoice, line: r.line,
+      supplier: r.supplier, invoice: r.invoice, line: r.line || '1',
       po: r.po, sku: r.sku, qty: r.qty, price: r.price,
       record: r._record, po_row: po ? po._record : null,
       ordered: po ? po.qty : null, unit: po ? po.price : null,
@@ -248,6 +427,30 @@ function runThreeWayMatch(poRows, grnRows, invRows) {
     });
   }
   return results;
+}
+
+function applyToleranceToSample(rows, tolMode) {
+  if (tolMode === 'exact') return rows;
+  return rows.map(r => {
+    if (!r.unit || r.issues.DUPLICATE_INVOICE) return r;
+    const invC = toCents(r.price, 'Sample', r.record, 'price');
+    const poC = toCents(r.unit, 'Sample', r.record, 'unit');
+    const nextIssues = { ...r.issues };
+    const pMsg = priceIssue(invC, poC, tolMode);
+    if (pMsg) nextIssues.PRICE_VARIANCE = pMsg;
+    else delete nextIssues.PRICE_VARIANCE;
+    return { ...r, issues: nextIssues };
+  });
+}
+
+function recomputeForTolerance() {
+  if (customSource) {
+    currentRows = runThreeWayMatch(customSource.poRows, customSource.grnRows, customSource.invRows, toleranceMode);
+  } else {
+    currentRows = applyToleranceToSample(baseRows, toleranceMode);
+  }
+  renderStats();
+  render(activeFilter);
 }
 
 function renderStats() {
@@ -311,6 +514,18 @@ function csvCell(v) {
   return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
 
+function downloadBlob(filename, text) {
+  const blob = new Blob(['\uFEFF' + text], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function exportExceptions() {
   const hdr = ['Invoice', 'Line', 'Supplier', 'Exception', 'Finding', 'CSV record', 'PO', 'SKU', 'PO record', 'GRN IDs', 'Ordered', 'Received', 'Prior billed', 'Invoice qty', 'PO USD', 'Invoice USD'];
   const lines = [hdr.map(csvCell).join(',')];
@@ -319,37 +534,66 @@ function exportExceptions() {
       lines.push([r.invoice, r.line, r.supplier, labels[code], reason, r.record, r.po, r.sku, r.po_row, r.grns, r.ordered, r.received, r.prior, r.qty, r.unit, r.price].map(csvCell).join(','));
     }
   }
-  const blob = new Blob(['\uFEFF' + lines.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'three_way_match_exceptions.csv';
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadBlob('three_way_match_exceptions.csv', lines.join('\r\n') + '\r\n');
 }
 
-async function readUtf8File(input, label) {
+function downloadSamples() {
+  const po = [
+    'vendor,po_number,item_code,qty_ordered,unit_price',
+    'Atlas Supply,PO-301,AX-10,100,100.00',
+    'Atlas Supply,PO-302,AX-20,50,20.00',
+    'Lumen Industrial,PO-303,LM-05,30,15.00'
+  ].join('\r\n') + '\r\n';
+  const grn = [
+    'vendor,po_number,item_code,receipt_no,qty_received',
+    'Atlas Supply,PO-301,AX-10,GRN-901,100',
+    'Atlas Supply,PO-302,AX-20,GRN-902,40'
+  ].join('\r\n') + '\r\n';
+  const inv = [
+    'vendor,invoice_number,line_no,po_number,item_code,qty_billed,unit_price',
+    'Atlas Supply,INV-701,1,PO-301,AX-10,100,100.40',
+    'Atlas Supply,INV-702,1,PO-302,AX-20,45,21.50',
+    'Atlas Supply,INV-702,1,PO-302,AX-20,45,21.50',
+    'Lumen Industrial,INV-703,1,PO-303,LM-05,30,15.00'
+  ].join('\r\n') + '\r\n';
+  downloadBlob('sample_purchase_orders.csv', po);
+  setTimeout(() => downloadBlob('sample_goods_receipts.csv', grn), 200);
+  setTimeout(() => downloadBlob('sample_supplier_invoices.csv', inv), 400);
+}
+
+async function loadInputFile(input, label) {
   const f = input.files && input.files[0];
-  if (!f) throw new Error('Please select all 3 CSV files (' + label + ' is missing).');
+  if (!f) return null;
   if (f.size > 2000000) throw new Error(label + ': file exceeds 2 MB limit.');
   const buf = await f.arrayBuffer();
-  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
-  catch { throw new Error(label + ': file is not valid UTF-8.'); }
+  try { return parseCSV(new TextDecoder('utf-8', { fatal: true }).decode(buf), label); }
+  catch (e) { throw e instanceof TypeError ? new Error(label + ': file is not valid UTF-8.') : e; }
 }
 
-el('runBtn').onclick = async () => {
+async function bindFile(inputId, mapId, fields, label, setter) {
+  el(inputId).onchange = async () => {
+    try {
+      const parsed = await loadInputFile(el(inputId), label);
+      setter(parsed);
+      if (parsed) {
+        renderMapper(mapId, parsed.headers, fields, autoMap(parsed.headers, fields));
+        setMsg('', '');
+      } else el(mapId).classList.add('hidden');
+    } catch (e) { setter(null); el(mapId).classList.add('hidden'); setMsg('err', e.message); }
+  };
+}
+bindFile('poFile', 'poMap', PO_FIELDS, 'PO CSV', v => { parsedPO = v; });
+bindFile('grnFile', 'grnMap', GRN_FIELDS, 'GRN CSV', v => { parsedGRN = v; });
+bindFile('invFile', 'invMap', INV_FIELDS, 'Invoice CSV', v => { parsedInv = v; });
+
+el('runBtn').onclick = () => {
   try {
-    const [poTxt, grnTxt, invTxt] = await Promise.all([
-      readUtf8File(el('poFile'), schemas.po.label),
-      readUtf8File(el('grnFile'), schemas.grn.label),
-      readUtf8File(el('invFile'), schemas.inv.label)
-    ]);
-    const poRows = loadTable(poTxt, schemas.po);
-    const grnRows = loadTable(grnTxt, schemas.grn);
-    const invRows = loadTable(invTxt, schemas.inv);
-    currentRows = runThreeWayMatch(poRows, grnRows, invRows);
+    if (!parsedPO || !parsedGRN || !parsedInv) throw new Error('Please select all 3 CSV files (PO CSV, GRN CSV, and Invoice CSV).');
+    const poRows = extractMapped(parsedPO, readMapping('poMap', PO_FIELDS), PO_FIELDS, 'PO CSV');
+    const grnRows = extractMapped(parsedGRN, readMapping('grnMap', GRN_FIELDS), GRN_FIELDS, 'GRN CSV');
+    const invRows = extractMapped(parsedInv, readMapping('invMap', INV_FIELDS), INV_FIELDS, 'Invoice CSV');
+    customSource = { poRows, grnRows, invRows };
+    currentRows = runThreeWayMatch(poRows, grnRows, invRows, toleranceMode);
     const reviewCount = currentRows.filter(r => keys(r).length).length;
     el('mode').textContent = 'Custom CSVs (' + currentRows.length + ' lines)';
     el('mode').className = 'mode-pill custom';
@@ -362,9 +606,12 @@ el('runBtn').onclick = async () => {
 };
 
 el('resetBtn').onclick = () => {
-  el('poFile').value = '';
-  el('grnFile').value = '';
-  el('invFile').value = '';
+  ['poFile', 'grnFile', 'invFile'].forEach(id => { el(id).value = ''; });
+  ['poMap', 'grnMap', 'invMap'].forEach(id => el(id).classList.add('hidden'));
+  parsedPO = parsedGRN = parsedInv = null;
+  customSource = null;
+  toleranceMode = 'exact';
+  document.querySelectorAll('.tol-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tol === 'exact')));
   currentRows = sampleRows;
   el('mode').textContent = 'Sample data (' + sampleRows.length + ' lines)';
   el('mode').className = 'mode-pill';
@@ -373,6 +620,15 @@ el('resetBtn').onclick = () => {
   render('review');
 };
 
+document.querySelectorAll('.tol-btn').forEach(btn => {
+  btn.onclick = () => {
+    toleranceMode = btn.dataset.tol;
+    document.querySelectorAll('.tol-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    recomputeForTolerance();
+  };
+});
+
+el('dlSamplesBtn').onclick = downloadSamples;
 el('exportBtn').onclick = exportExceptions;
 
 for (const [k, v] of Object.entries(labels)) {
