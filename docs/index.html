@@ -94,7 +94,7 @@ header{padding:20px 0}em{font-size:11px}a.cta{width:100%;text-align:center}
 </nav></div>
 <main>
 <header><div><div class="tag">ACCOUNTS PAYABLE &nbsp; / &nbsp; ODOO · NETSUITE · XERO · BUSINESS CENTRAL</div>
-<h1>Three-way invoice match</h1><p>Check supplier invoices against purchase orders and goods receipts before payment. Runs 100% locally in your browser with smart ERP column mapping.</p></div>
+<h1>Three-way invoice match</h1><p>Check supplier invoices against purchase orders and goods receipts before payment. Runs locally in your browser with smart ERP column mapping.</p></div>
 <a class="cta" download href="three_way_match.xlsx">↓ &nbsp; Download Sample Excel</a></header>
 <div id="stats"></div>
 <section class="checker" aria-label="Local CSV validator">
@@ -109,7 +109,7 @@ header{padding:20px 0}em{font-size:11px}a.cta{width:100%;text-align:center}
 <div class="tol-group">
 <button type="button" class="tol-btn" data-tol="exact" aria-pressed="true">Exact 0.00</button>
 <button type="button" class="tol-btn" data-tol="cent" aria-pressed="false">±0.01</button>
-<button type="button" class="tol-btn" data-tol="pct05" aria-pressed="false">±0.5%</button>
+<button type="button" class="tol-btn" data-tol="pct05" aria-pressed="false">±0.5% (min $0.01)</button>
 </div>
 </div>
 <div class="panel-actions">
@@ -177,7 +177,7 @@ const keys = r => Object.keys(r.issues);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 let baseRows = sampleRows;
-let currentRows = sampleRows;
+let currentRows = applyToleranceToSample(baseRows, 'exact');
 let activeFilter = 'review';
 let toleranceMode = 'exact';
 let parsedPO = null, parsedGRN = null, parsedInv = null;
@@ -357,6 +357,7 @@ function priceIssue(invCents, poCents, mode) {
   const diff = invCents - poCents;
   if (mode === 'exact') {
     if (diff > 0n) return 'Unit price exceeds PO by USD ' + formatCents(diff) + '.';
+    if (diff < 0n) return 'Unit price is below PO by USD ' + formatCents(-diff) + '.';
     return null;
   }
   const absDiff = diff < 0n ? -diff : diff;
@@ -366,8 +367,8 @@ function priceIssue(invCents, poCents, mode) {
       ? 'Unit price exceeds PO by USD ' + formatCents(diff) + ' (tolerance ±0.01).'
       : 'Unit price is below PO by USD ' + formatCents(absDiff) + ' (tolerance ±0.01).';
   }
-  // ±0.5% exact BigInt check: absDiff / poCents > 5 / 1000 <=> absDiff * 1000n > poCents * 5n
-  if (absDiff * 1000n <= poCents * 5n) return null;
+  // Keep the one-cent tolerance when 0.5% of the PO price is smaller.
+  if (absDiff <= 1n || absDiff * 1000n <= poCents * 5n) return null;
   return diff > 0n
     ? 'Unit price exceeds PO by USD ' + formatCents(diff) + ' (>0.5% tolerance).'
     : 'Unit price is below PO by USD ' + formatCents(absDiff) + ' (>0.5% tolerance).';
@@ -437,7 +438,6 @@ function runThreeWayMatch(poRows, grnRows, invRows, tolMode) {
 }
 
 function applyToleranceToSample(rows, tolMode) {
-  if (tolMode === 'exact') return rows;
   return rows.map(r => {
     if (!r.unit || r.issues.DUPLICATE_INVOICE) return r;
     const invC = toCents(r.price, 'Sample', r.record, 'price');
@@ -462,6 +462,9 @@ function recomputeForTolerance() {
 
 function renderStats() {
   const review = currentRows.filter(r => keys(r).length);
+  if (customSource) {
+    setMsg('ok', 'Checked locally in your browser: ' + currentRows.length + ' invoice lines, ' + review.length + ' to review.');
+  }
   const excCount = review.reduce((n, r) => n + keys(r).length, 0);
   el('stats').innerHTML = Object.entries({
     'Invoice lines': currentRows.length,
@@ -470,6 +473,7 @@ function renderStats() {
     Exceptions: excCount
   }).map(([k, v]) => '<article>' + esc(k) + '<strong>' + v + '</strong></article>').join('');
   el('exportBtn').disabled = excCount === 0;
+  return review.length;
 }
 
 function render(filter) {
@@ -603,11 +607,9 @@ el('runBtn').onclick = () => {
     const invRows = extractMapped(parsedInv, readMapping('invMap', INV_FIELDS), INV_FIELDS, 'Invoice CSV');
     customSource = { poRows, grnRows, invRows };
     currentRows = runThreeWayMatch(poRows, grnRows, invRows, toleranceMode);
-    const reviewCount = currentRows.filter(r => keys(r).length).length;
     el('mode').textContent = 'Custom CSVs (' + currentRows.length + ' lines)';
     el('mode').className = 'mode-pill custom';
-    setMsg('ok', 'Checked locally in your browser: ' + currentRows.length + ' invoice lines, ' + reviewCount + ' to review.');
-    renderStats();
+    const reviewCount = renderStats();
     render(reviewCount ? 'review' : 'all');
   } catch (err) {
     setMsg('err', err.message || 'Could not process CSV files.');
@@ -621,7 +623,7 @@ el('resetBtn').onclick = () => {
   customSource = null;
   toleranceMode = 'exact';
   document.querySelectorAll('.tol-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tol === 'exact')));
-  currentRows = sampleRows;
+  currentRows = applyToleranceToSample(baseRows, toleranceMode);
   el('mode').textContent = 'Sample data (' + sampleRows.length + ' lines)';
   el('mode').className = 'mode-pill';
   setMsg('', '');
