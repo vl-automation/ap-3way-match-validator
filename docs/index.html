@@ -93,10 +93,11 @@ header{padding:20px 0}em{font-size:11px}a.cta{width:100%;text-align:center}
 </div>
 </nav></div>
 <main>
-<header><div><div class="tag">ACCOUNTS PAYABLE &nbsp; / &nbsp; ODOO · NETSUITE · XERO · BUSINESS CENTRAL</div>
-<h1>Three-way invoice match</h1><p>Check supplier invoices against purchase orders and goods receipts before payment. Runs locally in your browser with smart ERP column mapping.</p></div>
-<a class="cta" download href="three_way_match.xlsx">↓ &nbsp; Download Sample Excel</a></header>
+<header><div><div class="tag">ACCOUNTS PAYABLE · CSV EXPORTS · NO ERP ACCESS</div>
+<h1>Three-way invoice match</h1><p>Check supplier invoices against purchase orders and goods receipts before payment. Runs locally in your browser. Automatic matching for common CSV column names, with manual overrides.</p><p style="margin-top:8px">Example — 60 units ordered, 45 received, 50 invoiced at a higher price. The checker flags both discrepancies and links them to the source rows.</p></div>
+<a class="cta" download href="three_way_match.xlsx">↓ &nbsp; Download 10-line sample Excel</a></header>
 <div id="stats"></div>
+<div style="margin:12px 0 4px"><a href="#review">Explore the sample results ↓</a><small>Select an invoice line to see the purchase order, receipt and billed quantities.</small></div>
 <section class="checker" aria-label="Local CSV validator">
 <div class="panel-head"><div><h2>Test Your Own 3 CSVs Locally (in your browser)</h2><small>Auto-detects comma, semicolon, or tab delimiters · UTF-8 up to 2 MB and 10,000 rows each.</small></div><span id="mode" class="mode-pill">Sample data (10 lines)</span></div>
 <div class="checker-grid">
@@ -114,17 +115,21 @@ header{padding:20px 0}em{font-size:11px}a.cta{width:100%;text-align:center}
 </div>
 <div class="panel-actions">
 <button type="button" id="runBtn" class="btn-primary">Run Local Check</button>
-<button type="button" id="dlSamplesBtn" class="btn-secondary">Download 3 Sample CSVs</button>
+<button type="button" id="dlSamplesBtn" class="btn-secondary">Download 4-line test dataset</button>
 <button type="button" id="resetBtn" class="btn-secondary">Reset to Sample Data</button>
 <button type="button" id="exportBtn" class="btn-secondary">Export Exceptions CSV</button>
 </div>
 <div id="msg" class="msg" role="status" aria-live="polite"></div>
+<small style="margin-top:12px">The interactive preview and sample Excel report use 10 invoice lines. The downloadable CSVs contain a separate four-line example for testing price tolerances.</small>
+<small style="margin-top:6px">Use a complete single-currency USD snapshot with positive integer quantities. Include invoice line IDs when an invoice contains repeated SKUs. Review flagged rows before making payment decisions.</small>
+<small style="margin-top:6px">CSV files are processed in your browser using JavaScript. File contents are not uploaded. The page is hosted on GitHub Pages. No third-party analytics are embedded.</small>
 </section>
-<section><div class="bar"><h2>Invoice review</h2><small id="count" aria-live="polite"></small></div>
+<section id="review"><div class="bar"><h2>Invoice review</h2><small id="count" aria-live="polite"></small></div>
+<small style="padding:0 22px 10px">Matched means the configured checks passed. Payment approval remains with your finance team. Tap a row for evidence.</small>
 <div id="filters"></div>
 <div class="row head"><span>Invoice / line</span><span>PO / SKU</span><span>Result</span><span>Finding · select for evidence</span></div>
 <div id="list"></div></section>
-<footer><div><h2>Need a custom ERP column mapping?</h2><p>One supplier format, three read-only CSV exports (POs, GRNs, supplier invoices), and a color-coded Excel exception report. Start with anonymized column headers or synthetic rows.</p></div><a class="cta" href="mailto:fishvl858@gmail.com?subject=AP%20pilot">Request a sample check</a></footer>
+<footer><div><h2>Need a one-off invoice reconciliation?</h2><p>The free checker covers standard CSV layouts. A paid pilot covers your agreed export format, matching rules and a documented Excel review queue. Fixed-scope pilots from $200. Written communication, no calls or ERP access required. Scoping uses anonymized headers or synthetic rows only; any further data handling is agreed in writing before work begins.</p></div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px"><a class="cta" href="mailto:fishvl858@gmail.com?subject=AP%20fixed-price%20pilot">Discuss a fixed-price pilot</a><small>fishvl858@gmail.com</small></div></footer>
 </main>
 <script type="application/json" id="data">[{"supplier": "Atlas", "invoice": "INV-401", "line": "1", "po": "PO-101", "sku": "AX-40", "qty": 100, "price": "12.50", "record": 2, "po_row": 2, "ordered": 100, "unit": "12.50", "grns": "GR-01, GR-02", "received": 100, "prior": 0, "issues": {}}, {"supplier": "Atlas", "invoice": "INV-401", "line": "2", "po": "PO-101", "sku": "AX-42", "qty": 50, "price": "9.10", "record": 3, "po_row": 3, "ordered": 50, "unit": "8.20", "grns": "GR-03", "received": 50, "prior": 0, "issues": {"PRICE_VARIANCE": "Unit price exceeds PO by USD 0.90."}}, {"supplier": "Lumen", "invoice": "INV-402", "line": "1", "po": "PO-102", "sku": "LM-12", "qty": 12, "price": "24.00", "record": 4, "po_row": 4, "ordered": 30, "unit": "24.00", "grns": "GR-04", "received": 20, "prior": 0, "issues": {}}, {"supplier": "Lumen", "invoice": "INV-403", "line": "1", "po": "PO-102", "sku": "LM-12", "qty": 10, "price": "24.00", "record": 5, "po_row": 4, "ordered": 30, "unit": "24.00", "grns": "GR-04", "received": 20, "prior": 12, "issues": {"OVER_BILLED": "12 prior + 10 current exceeds the approved limit of 20."}}, {"supplier": "Lumen", "invoice": "INV-404", "line": "1", "po": "PO-103", "sku": "LM-15", "qty": 40, "price": "16.00", "record": 6, "po_row": 5, "ordered": 40, "unit": "16.00", "grns": "", "received": 0, "prior": 0, "issues": {"MISSING_GRN": "No receipt for this order line."}}, {"supplier": "Cobalt", "invoice": "INV-405", "line": "1", "po": "PO-104", "sku": "CB-21", "qty": 10, "price": "95.00", "record": 7, "po_row": 6, "ordered": 10, "unit": "95.00", "grns": "GR-05", "received": 10, "prior": 0, "issues": {}}, {"supplier": "Cobalt", "invoice": "INV-405", "line": "1", "po": "PO-104", "sku": "CB-21", "qty": 10, "price": "95.00", "record": 8, "po_row": 6, "ordered": 10, "unit": "95.00", "grns": "GR-05", "received": 10, "prior": 10, "issues": {"DUPLICATE_INVOICE": "Same supplier, invoice and line as record 7. Excluded from totals."}}, {"supplier": "Atlas", "invoice": "INV-406", "line": "1", "po": "PO-999", "sku": "AX-40", "qty": 5, "price": "12.50", "record": 9, "po_row": null, "ordered": null, "unit": null, "grns": "", "received": null, "prior": 0, "issues": {"UNKNOWN_PO": "No order for this supplier and PO."}}, {"supplier": "Atlas", "invoice": "INV-407", "line": "1", "po": "PO-101", "sku": "AX-99", "qty": 8, "price": "8.20", "record": 10, "po_row": null, "ordered": null, "unit": null, "grns": "", "received": null, "prior": 0, "issues": {"UNKNOWN_SKU": "Item absent from this purchase order."}}, {"supplier": "Cobalt", "invoice": "INV-408", "line": "1", "po": "PO-105", "sku": "CB-30", "qty": 50, "price": "6.00", "record": 11, "po_row": 7, "ordered": 60, "unit": "5.50", "grns": "GR-06", "received": 45, "prior": 0, "issues": {"PRICE_VARIANCE": "Unit price exceeds PO by USD 0.50.", "OVER_BILLED": "0 prior + 50 current exceeds the approved limit of 45."}}]</script>
 <script>

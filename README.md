@@ -24,4 +24,8 @@ The script reads `samples/` and writes `out/three_way_match.xlsx`. Summary count
 - Flag missing PO or SKU. For known lines, check unit price against the PO and cumulative billed quantity against the lower of ordered and received units. Missing receipts get their own finding. Earlier nonduplicate lines count even when flagged for review.
 - Zero tolerance for overcharges. No date cutoffs, currency conversion, tax, returns, fuzzy matching, database access or payment actions. The review queue requires human judgment.
 
-The static page embeds only the synthetic run. It makes no data requests. Tests compare its records and downloadable workbook with a fresh calculation. Keep client exports outside the public repository.
+The browser demo runs locally in JavaScript and supports custom CSV files, column mapping and configurable price tolerances. The Python reference implementation uses a stricter input schema and checks for overcharges. Both reproduce the published ten-line example. Their behavior differs for some custom inputs.
+
+## Licensing
+
+This repository is publicly available for inspection. No open-source license has been granted. Commercial reuse requires separate permission.
