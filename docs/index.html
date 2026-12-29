@@ -4,11 +4,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,"><title>AP 3-Way Match Validator · VL Automation</title>
 <link rel="canonical" href="https://vl-automation.github.io/ap-3way-match-validator/">
-<meta name="description" content="Local browser 3-way invoice matching for Odoo, NetSuite, Xero, and Business Central CSV exports. Auto column mapping, price tolerance. Processed locally in your browser without file uploads.">
+<meta name="description" content="Local browser 3-way invoice matching for accounting, procurement, and inventory CSV exports. Auto column mapping, price tolerance. Processed locally in your browser without file uploads.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vl-automation.github.io/ap-3way-match-validator/">
 <meta property="og:title" content="AP 3-Way Match Validator · VL Automation">
-<meta property="og:description" content="Local browser 3-way invoice matching for Odoo, NetSuite, Xero, and Business Central CSV exports. Auto column mapping, price tolerance. Processed locally in your browser without file uploads.">
+<meta property="og:description" content="Local browser 3-way invoice matching for accounting, procurement, and inventory CSV exports. Auto column mapping, price tolerance. Processed locally in your browser without file uploads.">
 <meta property="og:image" content="https://vl-automation.github.io/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -89,7 +89,7 @@ header{padding:20px 0}em{font-size:11px}a.cta{width:100%;text-align:center}
 </div>
 </nav></div>
 <main>
-<header><div><div class="tag">ACCOUNTS PAYABLE · CSV EXPORTS · NO ERP ACCESS</div>
+<header><div><div class="tag">ACCOUNTS PAYABLE · CSV EXPORTS · NO SYSTEM ADMIN ACCESS</div>
 <h1>Three-way invoice match</h1><p>Check supplier invoices against purchase orders and goods receipts before payment. Runs locally in your browser. Automatic matching for common CSV column names, with manual overrides.</p><p style="margin-top:8px">Example — 60 units ordered, 45 received, 50 invoiced at a higher price. The checker flags both discrepancies and links them to the source rows.</p></div>
 <a class="cta" download href="three_way_match.xlsx">↓ &nbsp; Download 10-line sample Excel</a></header>
 <div id="stats"></div>
@@ -125,7 +125,7 @@ header{padding:20px 0}em{font-size:11px}a.cta{width:100%;text-align:center}
 <div id="filters"></div>
 <div class="row head"><span>Invoice / line</span><span>PO / SKU</span><span>Result</span><span>Finding · select for evidence</span></div>
 <div id="list"></div></section>
-<footer><div><h2>How to read the exceptions</h2><p>Compare the invoice quantity with receipts and prior billings. Adjust the price tolerance to see which differences still need review.</p></div></footer>
+<footer><div><h2>How to read the exceptions</h2><p>Compare the invoice quantity with receipts and prior billings. Adjust the price tolerance to see which differences still need review.</p><p>Contact: <a href="mailto:fishvl858@gmail.com">fishvl858@gmail.com</a></p></div></footer>
 </main>
 <script type="application/json" id="data">[{"supplier": "Atlas", "invoice": "INV-401", "line": "1", "po": "PO-101", "sku": "AX-40", "qty": 100, "price": "12.50", "record": 2, "po_row": 2, "ordered": 100, "unit": "12.50", "grns": "GR-01, GR-02", "received": 100, "prior": 0, "issues": {}}, {"supplier": "Atlas", "invoice": "INV-401", "line": "2", "po": "PO-101", "sku": "AX-42", "qty": 50, "price": "9.10", "record": 3, "po_row": 3, "ordered": 50, "unit": "8.20", "grns": "GR-03", "received": 50, "prior": 0, "issues": {"PRICE_VARIANCE": "Unit price exceeds PO by USD 0.90."}}, {"supplier": "Lumen", "invoice": "INV-402", "line": "1", "po": "PO-102", "sku": "LM-12", "qty": 12, "price": "24.00", "record": 4, "po_row": 4, "ordered": 30, "unit": "24.00", "grns": "GR-04", "received": 20, "prior": 0, "issues": {}}, {"supplier": "Lumen", "invoice": "INV-403", "line": "1", "po": "PO-102", "sku": "LM-12", "qty": 10, "price": "24.00", "record": 5, "po_row": 4, "ordered": 30, "unit": "24.00", "grns": "GR-04", "received": 20, "prior": 12, "issues": {"OVER_BILLED": "12 prior + 10 current exceeds the approved limit of 20."}}, {"supplier": "Lumen", "invoice": "INV-404", "line": "1", "po": "PO-103", "sku": "LM-15", "qty": 40, "price": "16.00", "record": 6, "po_row": 5, "ordered": 40, "unit": "16.00", "grns": "", "received": 0, "prior": 0, "issues": {"MISSING_GRN": "No receipt for this order line."}}, {"supplier": "Cobalt", "invoice": "INV-405", "line": "1", "po": "PO-104", "sku": "CB-21", "qty": 10, "price": "95.00", "record": 7, "po_row": 6, "ordered": 10, "unit": "95.00", "grns": "GR-05", "received": 10, "prior": 0, "issues": {}}, {"supplier": "Cobalt", "invoice": "INV-405", "line": "1", "po": "PO-104", "sku": "CB-21", "qty": 10, "price": "95.00", "record": 8, "po_row": 6, "ordered": 10, "unit": "95.00", "grns": "GR-05", "received": 10, "prior": 10, "issues": {"DUPLICATE_INVOICE": "Same supplier, invoice and line as record 7. Excluded from totals."}}, {"supplier": "Atlas", "invoice": "INV-406", "line": "1", "po": "PO-999", "sku": "AX-40", "qty": 5, "price": "12.50", "record": 9, "po_row": null, "ordered": null, "unit": null, "grns": "", "received": null, "prior": 0, "issues": {"UNKNOWN_PO": "No order for this supplier and PO."}}, {"supplier": "Atlas", "invoice": "INV-407", "line": "1", "po": "PO-101", "sku": "AX-99", "qty": 8, "price": "8.20", "record": 10, "po_row": null, "ordered": null, "unit": null, "grns": "", "received": null, "prior": 0, "issues": {"UNKNOWN_SKU": "Item absent from this purchase order."}}, {"supplier": "Cobalt", "invoice": "INV-408", "line": "1", "po": "PO-105", "sku": "CB-30", "qty": 50, "price": "6.00", "record": 11, "po_row": 7, "ordered": 60, "unit": "5.50", "grns": "GR-06", "received": 45, "prior": 0, "issues": {"PRICE_VARIANCE": "Unit price exceeds PO by USD 0.50.", "OVER_BILLED": "0 prior + 50 current exceeds the approved limit of 45."}}]</script>
 <script>
